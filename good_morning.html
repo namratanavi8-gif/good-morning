@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Good Morning ☀️</title>
+<style>
+body { 
+  margin:0; 
+  font-family:'Segoe UI', sans-serif; 
+  background:linear-gradient(180deg, #ff9a56, #ff6a88); 
+  color:#fff; 
+  text-align:center; 
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+.screen { display:none; padding:20px; }
+.screen.active { display:block; }
+h1 { font-size:2.8rem; margin-bottom:15px; }
+button { 
+  padding:14px 28px; 
+  border:none; 
+  border-radius:30px; 
+  background:#fff; 
+  color:#ff6a88; 
+  cursor:pointer; 
+  font-weight:bold;
+  font-size:1rem;
+  margin-top:15px;
+}
+img { 
+  max-width:85%; 
+  max-height:50vh;
+  border-radius:20px; 
+  margin:15px 0;
+}
+.screen3-bg { background:linear-gradient(180deg, #1a0a1f, #3d0a2e); }
+.message-box {
+  background:rgba(60, 10, 40, 0.7);
+  border-radius:20px;
+  padding:30px;
+  max-width:600px;
+  margin:0 auto;
+  font-size:1.2rem;
+  font-style:italic;
+  line-height:1.7;
+}
+</style>
+</head>
+<body>
+
+<div id="step1" class="screen active">
+  <h1>Good Morning ☀️</h1>
+  <p>Ready for your day?</p>
+  <button onclick="startSurprise()">Open Surprise</button>
+</div>
+
+<div id="step2" class="screen">
+  <h1>Rise and Shine!</h1>
+  <img src="PTO.jpeg" alt="Good Morning">
+  <h2>☕ Wake up & smell the coffee!</h2>
+  <p>Have an amazing day ahead!</p>
+  <button onclick="nextStep(3)">Next</button>
+</div>
+
+<div id="step3" class="screen screen3-bg">
+  <div class="message-box">
+    Stop snoozing. Start winning. 💪<br><br>
+    Your bed is comfortable, but your goals aren’t. <br>
+    Get up, get to the gym, and prove to yourself you’re not average.<br><br>
+    Discipline over mood. Action over excuses.<br>
+    Every rep you do is choosing the man you’re becoming.<br>
+    Pain is temporary. Regret is forever.<br><br>
+    No one’s coming to do it for you.<br>
+    Discipline today = respect tomorrow.<br><br>
+    Go crush it, Arjun. Make today yours. 🔥
+  </div>
+  <button onclick="nextStep(1)">🔄 REPLAY</button>
+</div>
+
+<script>
+function startSurprise() {
+  let msg = new SpeechSynthesisUtterance("Wake up and smell the coffee Arjun");
+  speechSynthesis.speak(msg);
+  nextStep(2);
+}
+
+function nextStep(step) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('step' + step).classList.add('active');
+}
+</script>
+</body>
+</html>
